@@ -1,0 +1,158 @@
+{
+  "cpe_candidates": [
+    {
+      "confidence": 0.15,
+      "cpe": "cpe:2.3:a:glibc:glibc:*:*:*:*:*:*:*:*",
+      "reason": "fallback package name"
+    }
+  ],
+  "dependencies_from_spec": {
+    "Conflicts": [
+      "glibc < 2.36-5"
+    ],
+    "Provides": [
+      "ldconfig",
+      "glibc-common",
+      "glibc-headers = 2.42-1",
+      "glibc-i18n",
+      "glibc-iconv",
+      "glibc-tools",
+      "rtld(GNU_HASH)"
+    ],
+    "Requires": [
+      "filesystem",
+      "glibc = 2.42-1",
+      "glibc-libs = 2.42-1",
+      "tzdata"
+    ]
+  },
+  "generator": {
+    "name": "mkcore.py",
+    "vendor": "NiceSOFT",
+    "version": "4.0"
+  },
+  "identifiers": {
+    "purl_rpm": "pkg:rpm/glibc@2.42-1"
+  },
+  "language_ecosystems": {
+    "pypi": {
+      "enabled": false,
+      "name": null,
+      "version": null
+    }
+  },
+  "last_diff_summary": {
+    "has_changes": false,
+    "sources_added": 0,
+    "sources_changed_same_name": 0,
+    "sources_removed": 0,
+    "spec_changed": false
+  },
+  "lock_sha256": "8bd175fc899022e892871461d1a776d887a110637c619c1b9321b305fcb5eac4",
+  "metadata_format": 2,
+  "package_dir": "glibc",
+  "package_dir_policy": "spec-basename",
+  "paths": {
+    "change_report": "METADATA/change-report.json",
+    "extra_gost_manifest": "SOURCES/sources.extra.gost",
+    "extra_sha256_manifest": "SOURCES/sources.extra.sha256",
+    "gost_manifest": "SOURCES/sources.gost",
+    "grype": null,
+    "lock": "SOURCES/sources.lock.json",
+    "openvex": null,
+    "sbom": "SBOM/sbom.cdx.json",
+    "sha256_manifest": "SOURCES/sources.sha256",
+    "sources_dir": "SOURCES",
+    "spec": "SPECS/glibc.spec",
+    "trivy": null,
+    "vulns_summary": null
+  },
+  "sources": {
+    "items": [
+      {
+        "dst_name": "glibc-2.42.tar.xz",
+        "gost12": "7250a274ac84d01d46242efc3e8d11fa1b80541c97e0cd0665ac6264bdb5648e",
+        "index": 0,
+        "kind": "Source",
+        "pool_path": "glibc-2.42.tar.xz",
+        "remote_url": "https://ftp.gnu.org/gnu/glibc/glibc-2.42.tar.xz",
+        "sha256": "d1775e32e4628e64ef930f435b67bb63af7599acb6be2b335b9f19f16509f17f",
+        "size": 19930508,
+        "token": "https://ftp.gnu.org/gnu/glibc/glibc-2.42.tar.xz",
+        "wanted": "glibc-2.42.tar.xz"
+      },
+      {
+        "dst_name": "locale-gen.sh",
+        "gost12": "44b41be67b53c0ca6ff80fb0ef4d69e3978b471ca6405bf2e6d75a7805a398a3",
+        "index": 1,
+        "kind": "Source",
+        "pool_path": "locale-gen.sh",
+        "remote_url": null,
+        "sha256": "838e1c19b0cf58d8cf1af5200d1928e62795ae31971949b8c5600fdf84fb0bd1",
+        "size": 3098,
+        "token": "locale-gen.sh",
+        "wanted": "locale-gen.sh"
+      },
+      {
+        "dst_name": "locale-gen.conf",
+        "gost12": "a6bf73791f0ce305aa75c5f954d6a2f8269395010c69821265c5f1f38cec8865",
+        "index": 2,
+        "kind": "Source",
+        "pool_path": "locale-gen.conf",
+        "remote_url": null,
+        "sha256": "7c0eef33bec2482af64b801b5a2b836bb13b4cce8d1f0431b6dcb581f2d07bf8",
+        "size": 1032,
+        "token": "locale-gen.conf",
+        "wanted": "locale-gen.conf"
+      },
+      {
+        "dst_name": "macros.ldconfig",
+        "gost12": "61d6874888c48715a5098bf74830d85b5aa8d9a5104057e87a1b76e2793a1fde",
+        "index": 3,
+        "kind": "Source",
+        "pool_path": "macros.ldconfig",
+        "remote_url": null,
+        "sha256": "4c783641dbd8a99a990ad5608b5fa4a2e02eaccdb0400440d4768bacef208485",
+        "size": 1176,
+        "token": "macros.ldconfig",
+        "wanted": "macros.ldconfig"
+      },
+      {
+        "dst_name": "glibc-2.41-fhs-1.patch",
+        "gost12": "534c41fd44b175aa3853477636e0f9bd6fbf462b95b7d051197ceb1139799b5e",
+        "index": 0,
+        "kind": "Patch",
+        "pool_path": "glibc-2.41-fhs-1.patch",
+        "remote_url": null,
+        "sha256": "643552db030e2f2d7ffde4f558e0f5f83d3fabf34a2e0e56ebdb49750ac27b0d",
+        "size": 2804,
+        "token": "glibc-2.41-fhs-1.patch",
+        "wanted": "glibc-2.41-fhs-1.patch"
+      }
+    ],
+    "patches_total": 1,
+    "sources_total": 4,
+    "total": 5
+  },
+  "spec": {
+    "epoch": null,
+    "evr": "2.42-1",
+    "gost12": "a252f00092ab60b1f05ca07dab1fcfe9a5e5d37519245c22fa665cda30d68f05",
+    "license": "LGPLv2+ and LGPLv2+ with exceptions and GPLv2+ and GPLv2+ with exceptions and BSD and Inner-Net and ISC and Public Domain and GFDL",
+    "name_tag": "glibc",
+    "preprocessed_sha256": "7ece28ed65f2de37b6fdc04276134a4ca088c0f4781d8d07a3a3cb12e5f0511d",
+    "release": "1",
+    "sha256": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a",
+    "summary": "The GNU C Library",
+    "url": "https://www.gnu.org/software/libc/",
+    "version": "2.42"
+  },
+  "upstream_hints": {
+    "github": [],
+    "gitlab": [],
+    "hosts": [
+      "ftp.gnu.org",
+      "www.gnu.org"
+    ]
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.gnu.org/software/libc/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPLv2+ and LGPLv2+ with exceptions and GPLv2+ and GPLv2+ with exceptions and BSD and Inner-Net and ISC and Public Domain and GFDL"
+          }
+        }
+      ],
+      "name": "glibc",
+      "properties": [
+        {
+          "name": "niceos:package_dir",
+          "value": "glibc"
+        },
+        {
+          "name": "niceos:evr",
+          "value": "2.42-1"
+        },
+        {
+          "name": "niceos:spec_sha256",
+          "value": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a"
+        },
+        {
+          "name": "niceos:lock_sha256",
+          "value": "8bd175fc899022e892871461d1a776d887a110637c619c1b9321b305fcb5eac4"
+        }
+      ],
+      "purl": "pkg:rpm/glibc@2.42-1",
+      "type": "library",
+      "version": "2.42-1"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d1775e32e4628e64ef930f435b67bb63af7599acb6be2b335b9f19f16509f17f"
+        }
+      ],
+      "name": "glibc-2.42.tar.xz",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "0"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "https://ftp.gnu.org/gnu/glibc/glibc-2.42.tar.xz"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42.tar.xz"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "838e1c19b0cf58d8cf1af5200d1928e62795ae31971949b8c5600fdf84fb0bd1"
+        }
+      ],
+      "name": "locale-gen.sh",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "locale-gen.sh"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "locale-gen.sh"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7c0eef33bec2482af64b801b5a2b836bb13b4cce8d1f0431b6dcb581f2d07bf8"
+        }
+      ],
+      "name": "locale-gen.conf",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "2"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "locale-gen.conf"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "locale-gen.conf"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4c783641dbd8a99a990ad5608b5fa4a2e02eaccdb0400440d4768bacef208485"
+        }
+      ],
+      "name": "macros.ldconfig",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Source"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "3"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "macros.ldconfig"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "macros.ldconfig"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "643552db030e2f2d7ffde4f558e0f5f83d3fabf34a2e0e56ebdb49750ac27b0d"
+        }
+      ],
+      "name": "glibc-2.41-fhs-1.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "0"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.41-fhs-1.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.41-fhs-1.patch"
+        }
+      ],
+      "type": "file"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.gnu.org/software/libc/"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPLv2+ and LGPLv2+ with exceptions and GPLv2+ and GPLv2+ with exceptions and BSD and Inner-Net and ISC and Public Domain and GFDL"
+          }
+        }
+      ],
+      "name": "glibc",
+      "properties": [
+        {
+          "name": "niceos:package_dir",
+          "value": "glibc"
+        },
+        {
+          "name": "niceos:evr",
+          "value": "2.42-1"
+        },
+        {
+          "name": "niceos:spec_sha256",
+          "value": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a"
+        },
+        {
+          "name": "niceos:lock_sha256",
+          "value": "8bd175fc899022e892871461d1a776d887a110637c619c1b9321b305fcb5eac4"
+        }
+      ],
+      "purl": "pkg:rpm/glibc@2.42-1",
+      "type": "library",
+      "version": "2.42-1"
+    },
+    "tools": [
+      {
+        "name": "mkcore.py",
+        "vendor": "NiceSOFT",
+        "version": "4.0"
+      }
+    ]
+  },
+  "specVersion": "1.4",
+  "version": 1
+}

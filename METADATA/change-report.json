@@ -1,0 +1,67 @@
+{
+  "actions": [],
+  "diff": {
+    "package": "glibc",
+    "package_fields": {
+      "epoch": {
+        "changed": false,
+        "new": null,
+        "old": null
+      },
+      "evr": {
+        "changed": false,
+        "new": "2.42-1",
+        "old": "2.42-1"
+      },
+      "name": {
+        "changed": false,
+        "new": "glibc",
+        "old": "glibc"
+      },
+      "release": {
+        "changed": false,
+        "new": "1",
+        "old": "1"
+      },
+      "version": {
+        "changed": false,
+        "new": "2.42",
+        "old": "2.42"
+      }
+    },
+    "sources": {
+      "added": [],
+      "changed_same_name": [],
+      "kind_or_index_changed": [],
+      "new_total": 5,
+      "old_total": 5,
+      "removed": [],
+      "unchanged": [
+        "glibc-2.41-fhs-1.patch",
+        "glibc-2.42.tar.xz",
+        "locale-gen.conf",
+        "locale-gen.sh",
+        "macros.ldconfig"
+      ]
+    },
+    "spec": {
+      "changed_vs_dst": false,
+      "changed_vs_lock": false,
+      "dst_sha256": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a",
+      "exists_in_core": true,
+      "new_sha256": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a",
+      "old_lock_sha256": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a"
+    },
+    "spec_file": "glibc.spec",
+    "status": "existing"
+  },
+  "dry_run": false,
+  "generator": {
+    "name": "mkcore.py",
+    "vendor": "NiceSOFT",
+    "version": "4.0"
+  },
+  "mode": "update",
+  "package": "glibc",
+  "run_id": "20260427T175349Z"
+}
