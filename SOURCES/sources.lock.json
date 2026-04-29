@@ -1,8 +1,8 @@
 {
   "counts": {
-    "patches": 1,
+    "patches": 7,
     "sources": 4,
-    "total": 5
+    "total": 11
   },
   "items": [
     {
@@ -64,6 +64,78 @@
       "size": 2804,
       "token": "glibc-2.41-fhs-1.patch",
       "wanted": "glibc-2.41-fhs-1.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch",
+      "gost12": "7b1d749c67543523496f927fc4d3eec120a6761dff2d3f7da74470f2e6176de3",
+      "index": 1001,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch",
+      "remote_url": null,
+      "sha256": "3bd85ddf2345e8cbc732a52afe1bb07eb0181878f6d06b1df57956587602553f",
+      "size": 3551,
+      "token": "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch",
+      "wanted": "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch",
+      "gost12": "0f6f05b24e89a242d352c79ba790e0dd1022886dfbeeddb59bfe3d051d5daac0",
+      "index": 1002,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch",
+      "remote_url": null,
+      "sha256": "733d8f025f980e394568b911ffea330b03db41a453fb7b7e6cf65a2dcf960a6c",
+      "size": 2634,
+      "token": "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch",
+      "wanted": "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch",
+      "gost12": "e0bf6e7995c0e5b6613005fed860b6a49f8d96a356cd738b6f9fa1f112687d84",
+      "index": 1003,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch",
+      "remote_url": null,
+      "sha256": "db729dc8285263d1959615d6d9f342081d69ceaef29c184c674d071f78d6bced",
+      "size": 5631,
+      "token": "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch",
+      "wanted": "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch",
+      "gost12": "a8f0385dc4d261835c57d83ded3438477a1ea18f61f62fdb09169bbf07763b3f",
+      "index": 1004,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch",
+      "remote_url": null,
+      "sha256": "903212b769313348d9637e09697143c390733fdd520657fb568adcbaa5cb23fe",
+      "size": 954,
+      "token": "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch",
+      "wanted": "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch",
+      "gost12": "26beef69d9e34c4df973636fb62078b0837d6aad7feacc591a71988979bf5d44",
+      "index": 1005,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch",
+      "remote_url": null,
+      "sha256": "480ce31aaf418249850209ac8c2dec34ebc1f66293e63820af60b19f14f0b623",
+      "size": 8172,
+      "token": "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch",
+      "wanted": "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch",
+      "gost12": "3a01e895ba3bb02ce351c54e8e64490b21762e5888a74a3aaf9ea346a84dc46e",
+      "index": 1006,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch",
+      "remote_url": null,
+      "sha256": "5593b9db94ef8eb8e971ef7bc6b2150debb5342db042bd60e8fe953ea6f5bce0",
+      "size": 11681,
+      "token": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch",
+      "wanted": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch"
     }
   ],
   "lock_format": 2,
@@ -71,9 +143,9 @@
     "dir": "glibc",
     "dir_policy": "spec-basename",
     "epoch": null,
-    "evr": "2.42-1",
+    "evr": "2.42-2",
     "name": "glibc",
-    "release": "1",
+    "release": "2",
     "version": "2.42"
   },
   "rpmspec_context": {
@@ -83,8 +155,8 @@
   },
   "spec": {
     "file": "glibc.spec",
-    "gost12": "a252f00092ab60b1f05ca07dab1fcfe9a5e5d37519245c22fa665cda30d68f05",
-    "preprocessed_sha256": "7ece28ed65f2de37b6fdc04276134a4ca088c0f4781d8d07a3a3cb12e5f0511d",
-    "sha256": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a"
+    "gost12": "0fd1d3542b7d2dbe6ba45ffab0010a470eaa54c521625d095736a039fa8b8beb",
+    "preprocessed_sha256": "052da00b10fe9e9ed6359a31280ca438a3729f44cdc2b3729f57c162f2007dee",
+    "sha256": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70"
   }
 }

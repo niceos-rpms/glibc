@@ -1,4 +1,10 @@
 643552db030e2f2d7ffde4f558e0f5f83d3fabf34a2e0e56ebdb49750ac27b0d  glibc-2.41-fhs-1.patch
+3bd85ddf2345e8cbc732a52afe1bb07eb0181878f6d06b1df57956587602553f  glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch
+733d8f025f980e394568b911ffea330b03db41a453fb7b7e6cf65a2dcf960a6c  glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch
+db729dc8285263d1959615d6d9f342081d69ceaef29c184c674d071f78d6bced  glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch
+903212b769313348d9637e09697143c390733fdd520657fb568adcbaa5cb23fe  glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch
+480ce31aaf418249850209ac8c2dec34ebc1f66293e63820af60b19f14f0b623  glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch
+5593b9db94ef8eb8e971ef7bc6b2150debb5342db042bd60e8fe953ea6f5bce0  glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch
 d1775e32e4628e64ef930f435b67bb63af7599acb6be2b335b9f19f16509f17f  glibc-2.42.tar.xz
 7c0eef33bec2482af64b801b5a2b836bb13b4cce8d1f0431b6dcb581f2d07bf8  locale-gen.conf
 838e1c19b0cf58d8cf1af5200d1928e62795ae31971949b8c5600fdf84fb0bd1  locale-gen.sh

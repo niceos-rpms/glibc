@@ -23,20 +23,20 @@
         },
         {
           "name": "niceos:evr",
-          "value": "2.42-1"
+          "value": "2.42-2"
         },
         {
           "name": "niceos:spec_sha256",
-          "value": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a"
+          "value": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70"
         },
         {
           "name": "niceos:lock_sha256",
-          "value": "8bd175fc899022e892871461d1a776d887a110637c619c1b9321b305fcb5eac4"
+          "value": "73711b0e361c677b9a4aa31db3312293d0a906944ed70884978dc5a20ebd1dff"
         }
       ],
-      "purl": "pkg:rpm/glibc@2.42-1",
+      "purl": "pkg:rpm/glibc@2.42-2",
       "type": "library",
-      "version": "2.42-1"
+      "version": "2.42-2"
     },
     {
       "hashes": [
@@ -177,6 +177,174 @@
         }
       ],
       "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3bd85ddf2345e8cbc732a52afe1bb07eb0181878f6d06b1df57956587602553f"
+        }
+      ],
+      "name": "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1001"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "733d8f025f980e394568b911ffea330b03db41a453fb7b7e6cf65a2dcf960a6c"
+        }
+      ],
+      "name": "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1002"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "db729dc8285263d1959615d6d9f342081d69ceaef29c184c674d071f78d6bced"
+        }
+      ],
+      "name": "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1003"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "903212b769313348d9637e09697143c390733fdd520657fb568adcbaa5cb23fe"
+        }
+      ],
+      "name": "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1004"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "480ce31aaf418249850209ac8c2dec34ebc1f66293e63820af60b19f14f0b623"
+        }
+      ],
+      "name": "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1005"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5593b9db94ef8eb8e971ef7bc6b2150debb5342db042bd60e8fe953ea6f5bce0"
+        }
+      ],
+      "name": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1006"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch"
+        }
+      ],
+      "type": "file"
     }
   ],
   "metadata": {
@@ -202,20 +370,20 @@
         },
         {
           "name": "niceos:evr",
-          "value": "2.42-1"
+          "value": "2.42-2"
         },
         {
           "name": "niceos:spec_sha256",
-          "value": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a"
+          "value": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70"
         },
         {
           "name": "niceos:lock_sha256",
-          "value": "8bd175fc899022e892871461d1a776d887a110637c619c1b9321b305fcb5eac4"
+          "value": "73711b0e361c677b9a4aa31db3312293d0a906944ed70884978dc5a20ebd1dff"
         }
       ],
-      "purl": "pkg:rpm/glibc@2.42-1",
+      "purl": "pkg:rpm/glibc@2.42-2",
       "type": "library",
-      "version": "2.42-1"
+      "version": "2.42-2"
     },
     "tools": [
       {
