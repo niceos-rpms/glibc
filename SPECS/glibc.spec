@@ -7,7 +7,7 @@
 
 Name:           glibc
 Version:        2.42
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        The GNU C Library
 Summary(ru):    Основная библиотека GNU C
 License:        LGPLv2+ and LGPLv2+ with exceptions and GPLv2+ and GPLv2+ with exceptions and BSD and Inner-Net and ISC and Public Domain and GFDL
@@ -17,6 +17,20 @@ Source1:        locale-gen.sh
 Source2:        locale-gen.conf
 Source3:        macros.ldconfig
 Patch0:         glibc-2.41-fhs-1.patch
+# NiceOS glibc stable security backports BEGIN
+# CVE-2026-0861: memalign: reinstate alignment overflow check (CVE-2026-0861)
+Patch1001: glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch
+# CVE-2026-0915: resolv: Fix NSS DNS backend for getnetbyaddr (CVE-2026-0915)
+Patch1002: glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch
+# CVE-2025-15281: posix: Reset wordexp_t fields with WRDE_REUSE (CVE-2025-15281 / BZ 33814)
+Patch1003: glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch
+# CVE-2025-15281: posix: Run tst-wordexp-reuse-mem test
+Patch1004: glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch
+# CVE-2026-4437: resolv: Count records correctly (CVE-2026-4437)
+Patch1005: glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch
+# CVE-2026-4046: Use pending character state in IBM1390, IBM1399 character sets (CVE-2026-4046)
+Patch1006: glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch
+# NiceOS glibc stable security backports END
 
 Packager:       NICE SOFT GROUP LLC (ООО "НАЙС СОФТ ГРУПП") 5024245440 <niceos@ncsgp.ru>
 Vendor:         NiceSOFT
@@ -80,6 +94,14 @@ software against the GNU C Library (glibc).
 %setup -q
 
 %patch0 -p1
+# NiceOS glibc stable security backports apply BEGIN
+%patch -P 1001 -p1
+%patch -P 1002 -p1
+%patch -P 1003 -p1
+%patch -P 1004 -p1
+%patch -P 1005 -p1
+%patch -P 1006 -p1
+# NiceOS glibc stable security backports apply END
 %{__install} -vdm 755 %{_builddir}/%{name}-build
 
 # RU: Не предоставляем (Provides) версии библиотек с символом GLIBC_PRIVATE напрямую.
@@ -354,6 +376,16 @@ if [ -e %{_lib64dir}/gconv/gconv-modules.cache ]; then
 fi
 
 %changelog
+* Wed Apr 29 2026 Stanislav Belikov <niceos@ncsgp.ru> - 2.42-2
+- Backport upstream glibc 2.42 stable security fixes for CVE-2026-0861, CVE-2025-15281, CVE-2026-0915, CVE-2026-4046, CVE-2026-4437.
+- Keep glibc on the NiceOS 5.2 2.42.x ABI line; do not bump Version.
+- Added security backport patches:
+  - Patch1001: glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch (CVE-2026-0861; b0ec8fb689df).
+  - Patch1002: glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch (CVE-2026-0915; 453e6b8dbab9).
+  - Patch1003: glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch (CVE-2025-15281; cbf39c26b258).
+  - Patch1004: glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch (CVE-2025-15281; 1a19d5a507eb).
+  - Patch1005: glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch (CVE-2026-4437; 8e863fb1c923).
+  - Patch1006: glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch (CVE-2026-4046; f13c1bb0f97f).
 * Tue Jan 07 2025 NiceOS Team <niceos@ncsgp.ru> - 2.42-1
 - Initial build for NICE OS
   Первая сборка для НАЙС.ОС
