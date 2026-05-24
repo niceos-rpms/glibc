@@ -40,7 +40,7 @@ Packager:       NICE SOFT GROUP LLC (ООО "НАЙС СОФТ ГРУПП") 5024
 Vendor:         NiceSOFT
 Distribution:   NiceOS.Core
 BugURL:         https://bugs.niceos.ru/
-VCS:            https://specs.niceos.ru/rmps/%{name}
+VCS:            https://specs.niceos.ru/rpms/%{name}
 
 Provides:       rtld(GNU_HASH)
 Provides:       /sbin/ldconfig
@@ -139,8 +139,6 @@ _EOF
 chmod +x find_requires.sh
 
 %build
-%niceos_build_begin
-
 %global optflags_glibc -O2 -fstack-protector-strong -D_FORTIFY_SOURCE=2 -fstack-clash-protection -Wformat -Werror=format-security -Wtrampolines -fno-common
 %global ldflags_glibc -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack
 
@@ -180,10 +178,8 @@ export CXX="g++ -m32"
 %make
 %endif
 
-%niceos_build_end
 
 %install
-%niceos_install_begin
 
 pushd build64
 sed '/test-installation/s@$(PERL)@echo not running@' -i ../Makefile
@@ -285,7 +281,6 @@ mkdir -p %{buildroot}/usr/lib/locale
 %{buildroot}/usr/bin/localedef --prefix=%{buildroot} -i en_US -f UTF-8 en_US.UTF-8
 %{buildroot}/usr/bin/localedef --prefix=%{buildroot} -i ru_RU -f UTF-8 ru_RU.UTF-8
 
-%niceos_install_end
 
 %check
 cd build
