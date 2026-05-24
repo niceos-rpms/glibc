@@ -7,7 +7,7 @@
 
 Name:           glibc
 Version:        2.42
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        The GNU C Library
 Summary(ru):    Основная библиотека GNU C
 License:        LGPLv2+ and LGPLv2+ with exceptions and GPLv2+ and GPLv2+ with exceptions and BSD and Inner-Net and ISC and Public Domain and GFDL
@@ -30,6 +30,10 @@ Patch1004: glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reu
 Patch1005: glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch
 # CVE-2026-4046: Use pending character state in IBM1390, IBM1399 character sets (CVE-2026-4046)
 Patch1006: glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch
+# CVE-2026-5928: libio: Fix ungetwc operating on byte stream [BZ #33998]
+Patch1007: glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch
+# CVE-2026-5450: stdio-common: Fix buffer overflow in scanf %mc [BZ #34008]
+Patch1008: glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch
 # NiceOS glibc stable security backports END
 
 Packager:       NICE SOFT GROUP LLC (ООО "НАЙС СОФТ ГРУПП") 5024245440 <niceos@ncsgp.ru>
@@ -101,6 +105,8 @@ software against the GNU C Library (glibc).
 %patch -P 1004 -p1
 %patch -P 1005 -p1
 %patch -P 1006 -p1
+%patch -P 1007 -p1
+%patch -P 1008 -p1
 # NiceOS glibc stable security backports apply END
 %{__install} -vdm 755 %{_builddir}/%{name}-build
 
@@ -376,6 +382,12 @@ if [ -e %{_lib64dir}/gconv/gconv-modules.cache ]; then
 fi
 
 %changelog
+* Sun May 24 2026 Stanislav Belikov <niceos@ncsgp.ru> - 2.42-3
+- Backport upstream glibc 2.42 stable security fixes for CVE-2026-5450, CVE-2026-5928.
+- Keep glibc on the NiceOS 5.2 2.42.x ABI line; do not bump Version.
+- Added security backport patches:
+  - Patch1007: glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch (CVE-2026-5928; b4bca35ab9e7).
+  - Patch1008: glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch (CVE-2026-5450; 4ebd33dd77ea).
 * Wed Apr 29 2026 Stanislav Belikov <niceos@ncsgp.ru> - 2.42-2
 - Backport upstream glibc 2.42 stable security fixes for CVE-2026-0861, CVE-2025-15281, CVE-2026-0915, CVE-2026-4046, CVE-2026-4437.
 - Keep glibc on the NiceOS 5.2 2.42.x ABI line; do not bump Version.
