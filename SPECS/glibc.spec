@@ -97,7 +97,7 @@ software against the GNU C Library (glibc).
 %prep
 %setup -q
 
-%patch0 -p1
+%patch -P 0 -p1
 # NiceOS glibc stable security backports apply BEGIN
 %patch -P 1001 -p1
 %patch -P 1002 -p1
