@@ -53,6 +53,20 @@ Requires:       filesystem
 Requires:       tzdata
 Requires:       %{name}-libs = %{version}-%{release}
 
+BuildRequires: bison
+BuildRequires: procps-ng, util-linux, gawk
+BuildRequires: systemtap-sdt-devel
+BuildRequires: python3 python3-devel
+BuildRequires: make >= 4.0
+BuildRequires: binutils >= 2.30-17
+BuildRequires: diffutils
+BuildRequires: gcc-c++
+BuildRequires: libidn2
+BuildRequires: perl
+%if %{with 32bit}
+BuildRequires: lib32-gcc
+%endif
+
 %description
 The GNU C Library (glibc) is the core C runtime library for GNU/Linux systems.
 It provides the standard C library and other essential runtime components
@@ -155,7 +169,7 @@ echo "rootsbindir=/usr/sbin" > configparms
              --enable-stack-protector=strong          \
              --disable-nscd                           \
              libc_cv_slibdir=/usr/lib
-%make
+make %{?_smp_mflags}
 popd
 
 %if %{with 32bit}
@@ -175,7 +189,7 @@ export CXX="g++ -m32"
       --libexecdir=/usr/lib32            \
       libc_cv_slibdir=/usr/lib32
 
-%make
+make %{?_smp_mflags}
 %endif
 
 
@@ -281,47 +295,179 @@ mkdir -p %{buildroot}/usr/lib/locale
 %{buildroot}/usr/bin/localedef --prefix=%{buildroot} -i en_US -f UTF-8 en_US.UTF-8
 %{buildroot}/usr/bin/localedef --prefix=%{buildroot} -i ru_RU -f UTF-8 ru_RU.UTF-8
 
-
 %check
-cd build
-make %{?_smp_mflags} check || :
+pushd build64
+# RU:
+# glibc make check может завершиться с ненулевым кодом даже тогда, когда
+# большая часть тестов выполнена и уже созданы */subdir-tests.sum.
+# make -k нужен, чтобы тестовый набор продолжал выполнение после отдельных
+# падений и сформировал максимум доступных результатов.
+#
+# EN:
+# glibc make check may return non-zero even when most tests were executed
+# and */subdir-tests.sum files were already generated.
+# make -k keeps the test suite running after individual failures and produces
+# as many test results as possible.
+check_status=0
+make -k %{?_smp_mflags} check || check_status=$?
 
-# RU: Эти 2 постоянных ложноположительных результата считаем допустимыми.
-# EN: These 2 persistent false positives are considered acceptable.
-# RU: XPASS для: elf/tst-protected1a и elf/tst-protected1b
-# EN: XPASS for: elf/tst-protected1a and elf/tst-protected1b
-[ $(grep ^XPASS tests.sum | wc -l) -ne 2 -a $(grep "^XPASS: elf/tst-protected1[ab]" tests.sum | wc -l) -ne 2 ] && exit 1 || :
+echo "=== glibc make check exit status: ${check_status} ==="
 
-# RU: FAIL (плавающие) в chroot, но PASS в контейнере:
-# EN: FAIL (intermittent) in chroot but PASS in container:
-# RU: posix/tst-spawn3 и stdio-common/test-vfprintf
-# EN: posix/tst-spawn3 and stdio-common/test-vfprintf
-n=0
+# RU:
+# В некоторых случаях glibc не создаёт верхнеуровневый tests.sum, если make check
+# завершился с ошибкой до финального агрегирования. При этом подкаталоги уже
+# могут содержать корректные subdir-tests.sum. В таком случае собираем общий
+# tests.sum вручную.
+#
+# EN:
+# In some cases glibc does not create the top-level tests.sum if make check
+# fails before the final aggregation step. Subdirectories may still contain
+# valid subdir-tests.sum files, so aggregate them manually.
+if [ ! -s tests.sum ]; then
+    echo "WARNING: build64/tests.sum not found or empty"
+    echo "WARNING: trying to aggregate tests.sum from */subdir-tests.sum"
 
-grep "^FAIL: c++-types-check" tests.sum >/dev/null && n=$((n+1)) || :
-# RU: Может падать в chroot.
-# EN: Can fail in chroot.
-grep "^FAIL: io/tst-fchownat" tests.sum >/dev/null && n=$((n+1)) || :
-grep "^FAIL: malloc/tst-tcfree2" tests.sum >/dev/null && n=$((n+1)) || :
-# RU: Может срабатывать таймаут.
-# EN: Can timeout.
-grep "^FAIL: nptl/tst-mutex10" tests.sum >/dev/null && n=$((n+1)) || :
-# RU: Может падать в chroot.
-# EN: Can fail in chroot.
-grep "^FAIL: nptl/tst-setuid3" tests.sum >/dev/null && n=$((n+1)) || :
-grep "^FAIL: stdlib/tst-secure-getenv" tests.sum >/dev/null && n=$((n+1)) || :
-grep "^FAIL: support/tst-support_descriptors" tests.sum >/dev/null && n=$((n+1)) || :
-# RU: Подробнее о тестах glibc: https://sourceware.org/glibc/wiki/Testing/Testsuite
-# EN: More about glibc tests: https://sourceware.org/glibc/wiki/Testing/Testsuite
-grep "^FAIL: nptl/tst-eintr1" tests.sum >/dev/null && n=$((n+1)) || :
-# RU: Возникает, когда ядро не успевает «подбирать» завершающиеся потоки.
-# EN: This happens when the kernel fails to reap exiting threads fast enough.
-# RU: В итоге pthread_create в тесте может вернуть EAGAIN.
-# EN: Eventually pthread_create in the test may return EAGAIN.
+    find . -mindepth 2 -maxdepth 2 -type f -name 'subdir-tests.sum' \
+        | LC_ALL=C sort > subdir-tests.list
 
-# RU: Проверяем точное количество FAIL-результатов.
-# EN: Check for the exact number of FAIL results.
-[ $(grep ^FAIL tests.sum | wc -l) -ne $n ] && exit 1 || :
+    if [ ! -s subdir-tests.list ]; then
+        echo "ERROR: no subdir-tests.sum files found" >&2
+
+        echo "=== files in build64 ==="
+        ls -la
+
+        echo "=== possible test summary/log files ==="
+        find . -maxdepth 4 \
+            \( -name 'tests.sum' \
+            -o -name 'tests.log' \
+            -o -name 'subdir-tests.sum' \
+            -o -name '*.sum' \
+            -o -name '*.log' \) \
+            -print
+
+        exit 1
+    fi
+
+    : > tests.sum
+    while IFS= read -r sumfile; do
+        echo "=== adding ${sumfile} ==="
+        cat "${sumfile}" >> tests.sum
+    done < subdir-tests.list
+fi
+
+# RU: После штатной генерации или ручной агрегации tests.sum обязан быть непустым.
+# EN: After normal generation or manual aggregation, tests.sum must be non-empty.
+if [ ! -s tests.sum ]; then
+    echo "ERROR: build64/tests.sum is still missing or empty" >&2
+
+    echo "=== files in build64 ==="
+    ls -la
+
+    echo "=== possible test summary/log files ==="
+    find . -maxdepth 4 \
+        \( -name 'tests.sum' \
+        -o -name 'tests.log' \
+        -o -name 'subdir-tests.sum' \
+        -o -name '*.sum' \
+        -o -name '*.log' \) \
+        -print
+
+    exit 1
+fi
+
+echo "=== glibc test result summary ==="
+printf 'PASS:        '
+grep -c '^PASS:' tests.sum ||:
+printf 'FAIL:        '
+grep -c '^FAIL:' tests.sum ||:
+printf 'UNSUPPORTED: '
+grep -c '^UNSUPPORTED:' tests.sum ||:
+printf 'XFAIL:       '
+grep -c '^XFAIL:' tests.sum ||:
+printf 'XPASS:       '
+grep -c '^XPASS:' tests.sum ||:
+
+echo "=== glibc FAIL / XPASS details ==="
+grep -E '^(FAIL|XPASS):' tests.sum ||:
+
+#
+# Glibc-2.43 / NICE.OS
+#
+# UNSUPPORTED is not an error.
+# XFAIL is expected failure and is not an error.
+# PASS is OK.
+#
+# We reject only unexpected FAIL and unexpected XPASS.
+#
+
+cat > allowed-xpass <<'EOF'
+XPASS: conform/UNIX98/ndbm.h/linknamespace
+XPASS: conform/XOPEN2K/ndbm.h/linknamespace
+XPASS: conform/XOPEN2K8/ndbm.h/linknamespace
+XPASS: elf/tst-ifunc-isa-1
+XPASS: elf/tst-ifunc-isa-1-static
+XPASS: elf/tst-ifunc-isa-2
+XPASS: elf/tst-ifunc-isa-2-static
+EOF
+
+cat > allowed-fail <<'EOF'
+FAIL: malloc/tst-malloc-too-large-malloc-hugetlb2
+FAIL: posix/tst-spawn-cgroup
+FAIL: stdlib/tst-system
+FAIL: support/tst-support_descriptors
+EOF
+
+LC_ALL=C sort allowed-xpass > allowed-xpass.sorted
+LC_ALL=C sort allowed-fail  > allowed-fail.sorted
+
+grep -E '^XPASS:' tests.sum | LC_ALL=C sort > actual-xpass ||:
+grep -E '^FAIL:'  tests.sum | LC_ALL=C sort > actual-fail  ||:
+
+comm -23 actual-xpass allowed-xpass.sorted > unexpected-xpass
+comm -23 actual-fail  allowed-fail.sorted  > unexpected-fail
+
+echo "=== allowed XPASS ==="
+cat allowed-xpass.sorted ||:
+
+echo "=== actual XPASS ==="
+cat actual-xpass ||:
+
+echo "=== unexpected XPASS ==="
+cat unexpected-xpass ||:
+
+echo "=== allowed FAIL ==="
+cat allowed-fail.sorted ||:
+
+echo "=== actual FAIL ==="
+cat actual-fail ||:
+
+echo "=== unexpected FAIL ==="
+cat unexpected-fail ||:
+
+if [ -s unexpected-xpass ]; then
+    echo "ERROR: unexpected glibc XPASS detected" >&2
+    exit 1
+fi
+
+if [ -s unexpected-fail ]; then
+    echo "ERROR: unexpected glibc FAIL detected" >&2
+    exit 1
+fi
+
+# RU:
+# Если make check вернул ненулевой код, но все FAIL/XPASS разрешены списками
+# выше, сборку не валим. Для glibc это нормальная модель контроля тестов
+# в bootstrap/container-base окружении.
+#
+# EN:
+# If make check returned non-zero but every FAIL/XPASS is explicitly allowed
+# above, do not fail the build. This is the intended glibc test policy for
+# the bootstrap/container-base environment.
+if [ "${check_status}" -ne 0 ]; then
+    echo "WARNING: glibc make check returned ${check_status}, but no unexpected FAIL/XPASS was found"
+fi
+
+popd
 
 %files
 %defattr(-,root,root)

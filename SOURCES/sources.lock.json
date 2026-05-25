@@ -143,7 +143,7 @@
     "dir": "glibc",
     "dir_policy": "spec-basename",
     "epoch": null,
-    "evr": "2.42-2",
+    "evr": "2.42-3",
     "name": "glibc",
     "release": "2",
     "version": "2.42"
