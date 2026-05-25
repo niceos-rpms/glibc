@@ -1,8 +1,8 @@
 {
   "counts": {
-    "patches": 7,
+    "patches": 9,
     "sources": 4,
-    "total": 11
+    "total": 13
   },
   "items": [
     {
@@ -136,6 +136,30 @@
       "size": 11681,
       "token": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch",
       "wanted": "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch",
+      "gost12": "85fa96910a67ead6b536d7769349c27aa47c12b6a242fb4fb209366e27cf6022",
+      "index": 1007,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch",
+      "remote_url": null,
+      "sha256": "96e404239f009737ac389b0800da978da3c89d30ce8f37b96ba145ce0a931e81",
+      "size": 3881,
+      "token": "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch",
+      "wanted": "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch"
+    },
+    {
+      "dst_name": "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch",
+      "gost12": "8c93dabbf1fddb2e24c5a1ec05af0d4c99579a1eadddeb7280cc83a26fbf211c",
+      "index": 1008,
+      "kind": "Patch",
+      "pool_path": "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch",
+      "remote_url": null,
+      "sha256": "a83f0bd1b2f368c077dac7a9634a4a001db0e2c0097d3aa6d1c8693adfd1435c",
+      "size": 4797,
+      "token": "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch",
+      "wanted": "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch"
     }
   ],
   "lock_format": 2,
@@ -145,7 +169,7 @@
     "epoch": null,
     "evr": "2.42-3",
     "name": "glibc",
-    "release": "2",
+    "release": "3",
     "version": "2.42"
   },
   "rpmspec_context": {
@@ -155,8 +179,8 @@
   },
   "spec": {
     "file": "glibc.spec",
-    "gost12": "0fd1d3542b7d2dbe6ba45ffab0010a470eaa54c521625d095736a039fa8b8beb",
-    "preprocessed_sha256": "052da00b10fe9e9ed6359a31280ca438a3729f44cdc2b3729f57c162f2007dee",
-    "sha256": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70"
+    "gost12": "eefabb818ee13cf7df4f4fec7a24fb30ce512d7b90040b4b3ca04ced5b49530e",
+    "preprocessed_sha256": "d74ca2d8091e87d08caaa3e7827c588831c33fe0a6a9d1a5cc56ed62e5f2788a",
+    "sha256": "1ee24bc690aaf405cda9553cc41f5a6ed838af1d56b8d593a9ffe0e7ba6ede05"
   }
 }

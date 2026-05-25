@@ -5,6 +5,8 @@ e0bf6e7995c0e5b6613005fed860b6a49f8d96a356cd738b6f9fa1f112687d84  glibc-2.42-100
 a8f0385dc4d261835c57d83ded3438477a1ea18f61f62fdb09169bbf07763b3f  glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch
 26beef69d9e34c4df973636fb62078b0837d6aad7feacc591a71988979bf5d44  glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch
 3a01e895ba3bb02ce351c54e8e64490b21762e5888a74a3aaf9ea346a84dc46e  glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch
+85fa96910a67ead6b536d7769349c27aa47c12b6a242fb4fb209366e27cf6022  glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch
+8c93dabbf1fddb2e24c5a1ec05af0d4c99579a1eadddeb7280cc83a26fbf211c  glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch
 7250a274ac84d01d46242efc3e8d11fa1b80541c97e0cd0665ac6264bdb5648e  glibc-2.42.tar.xz
 a6bf73791f0ce305aa75c5f954d6a2f8269395010c69821265c5f1f38cec8865  locale-gen.conf
 44b41be67b53c0ca6ff80fb0ef4d69e3978b471ca6405bf2e6d75a7805a398a3  locale-gen.sh

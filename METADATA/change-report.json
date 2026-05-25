@@ -15,9 +15,9 @@
         "old": null
       },
       "evr": {
-        "changed": true,
-        "new": "2.42-2",
-        "old": "2.42-1"
+        "changed": false,
+        "new": "2.42-3",
+        "old": "2.42-3"
       },
       "name": {
         "changed": false,
@@ -26,8 +26,8 @@
       },
       "release": {
         "changed": true,
-        "new": "2",
-        "old": "1"
+        "new": "3",
+        "old": "2"
       },
       "version": {
         "changed": false,
@@ -37,20 +37,22 @@
     },
     "sources": {
       "added": [
+        "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch",
+        "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch"
+      ],
+      "changed_same_name": [],
+      "kind_or_index_changed": [],
+      "new_total": 13,
+      "old_total": 11,
+      "removed": [],
+      "unchanged": [
+        "glibc-2.41-fhs-1.patch",
         "glibc-2.42-1001-CVE-2026-0861-b0ec8fb689df-memalign-reinstate-alignment-overflow-check.patch",
         "glibc-2.42-1002-CVE-2026-0915-453e6b8dbab9-resolv-fix-nss-dns-backend-for-getnetbyaddr.patch",
         "glibc-2.42-1003-CVE-2025-15281-cbf39c26b258-posix-reset-wordexp-t-fields-with-wrde-reuse-bz-33814.patch",
         "glibc-2.42-1004-CVE-2025-15281-1a19d5a507eb-posix-run-tst-wordexp-reuse-mem-test.patch",
         "glibc-2.42-1005-CVE-2026-4437-8e863fb1c923-resolv-count-records-correctly.patch",
-        "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch"
-      ],
-      "changed_same_name": [],
-      "kind_or_index_changed": [],
-      "new_total": 11,
-      "old_total": 5,
-      "removed": [],
-      "unchanged": [
-        "glibc-2.41-fhs-1.patch",
+        "glibc-2.42-1006-CVE-2026-4046-f13c1bb0f97f-use-pending-character-state-in-ibm1390-ibm1399-character-sets.patch",
         "glibc-2.42.tar.xz",
         "locale-gen.conf",
         "locale-gen.sh",
@@ -60,10 +62,10 @@
     "spec": {
       "changed_vs_dst": false,
       "changed_vs_lock": true,
-      "dst_sha256": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70",
+      "dst_sha256": "1ee24bc690aaf405cda9553cc41f5a6ed838af1d56b8d593a9ffe0e7ba6ede05",
       "exists_in_core": true,
-      "new_sha256": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70",
-      "old_lock_sha256": "1a75c7f1b3cb6583164f3b2997b00ab9ac5724b4e0fcdba2bead30ad7027e27a"
+      "new_sha256": "1ee24bc690aaf405cda9553cc41f5a6ed838af1d56b8d593a9ffe0e7ba6ede05",
+      "old_lock_sha256": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70"
     },
     "spec_file": "glibc.spec",
     "status": "existing"
@@ -76,5 +78,5 @@
   },
   "mode": "update",
   "package": "glibc",
-  "run_id": "20260429T171803Z"
+  "run_id": "20260525T150341Z"
 }

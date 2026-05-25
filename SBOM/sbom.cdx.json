@@ -23,20 +23,20 @@
         },
         {
           "name": "niceos:evr",
-          "value": "2.42-2"
+          "value": "2.42-3"
         },
         {
           "name": "niceos:spec_sha256",
-          "value": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70"
+          "value": "1ee24bc690aaf405cda9553cc41f5a6ed838af1d56b8d593a9ffe0e7ba6ede05"
         },
         {
           "name": "niceos:lock_sha256",
-          "value": "73711b0e361c677b9a4aa31db3312293d0a906944ed70884978dc5a20ebd1dff"
+          "value": "63812ae597242d25f5420e125ff2d9396dca26d58095dd01fd4915c1a3bdcbf2"
         }
       ],
-      "purl": "pkg:rpm/glibc@2.42-2",
+      "purl": "pkg:rpm/glibc@2.42-3",
       "type": "library",
-      "version": "2.42-2"
+      "version": "2.42-3"
     },
     {
       "hashes": [
@@ -345,6 +345,62 @@
         }
       ],
       "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "96e404239f009737ac389b0800da978da3c89d30ce8f37b96ba145ce0a931e81"
+        }
+      ],
+      "name": "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1007"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1007-CVE-2026-5928-b4bca35ab9e7-libio-fix-ungetwc-operating-on-byte-stream.patch"
+        }
+      ],
+      "type": "file"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a83f0bd1b2f368c077dac7a9634a4a001db0e2c0097d3aa6d1c8693adfd1435c"
+        }
+      ],
+      "name": "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch",
+      "properties": [
+        {
+          "name": "niceos:source_kind",
+          "value": "Patch"
+        },
+        {
+          "name": "niceos:source_index",
+          "value": "1008"
+        },
+        {
+          "name": "niceos:source_token",
+          "value": "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch"
+        },
+        {
+          "name": "niceos:pool_path",
+          "value": "glibc-2.42-1008-CVE-2026-5450-4ebd33dd77ea-stdio-common-fix-buffer-overflow-in-scanf-mc.patch"
+        }
+      ],
+      "type": "file"
     }
   ],
   "metadata": {
@@ -370,20 +426,20 @@
         },
         {
           "name": "niceos:evr",
-          "value": "2.42-2"
+          "value": "2.42-3"
         },
         {
           "name": "niceos:spec_sha256",
-          "value": "002c6b8b049313bfdd3906d1b3ddaaadb149540c8d81c0fc5495646405dccc70"
+          "value": "1ee24bc690aaf405cda9553cc41f5a6ed838af1d56b8d593a9ffe0e7ba6ede05"
         },
         {
           "name": "niceos:lock_sha256",
-          "value": "73711b0e361c677b9a4aa31db3312293d0a906944ed70884978dc5a20ebd1dff"
+          "value": "63812ae597242d25f5420e125ff2d9396dca26d58095dd01fd4915c1a3bdcbf2"
         }
       ],
-      "purl": "pkg:rpm/glibc@2.42-2",
+      "purl": "pkg:rpm/glibc@2.42-3",
       "type": "library",
-      "version": "2.42-2"
+      "version": "2.42-3"
     },
     "tools": [
       {
